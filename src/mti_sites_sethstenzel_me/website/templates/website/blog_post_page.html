@@ -1,0 +1,41 @@
+{% extends "website/base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+{% block meta %}
+  <meta name="description" content="{% firstof page.search_description page.excerpt %}">
+  <link rel="canonical" href="{{ page.full_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{% firstof page.seo_title page.title %}">
+  <meta property="og:description" content="{% firstof page.search_description page.excerpt %}">
+  <meta property="og:url" content="{{ page.full_url }}">
+  <meta property="article:published_time" content="{{ page.date|date:'Y-m-d' }}">
+  {% if page.image %}{% image page.image width-1200 format-jpeg as social %}
+  <meta property="og:image" content="{{ social.full_url }}">
+  <meta name="twitter:card" content="summary_large_image">{% endif %}
+{% endblock %}
+{% block content %}
+<article class="column post">
+  {% if page.image %}{% image page.image width-1600 format-webp alt="" class="post-hero" %}{% endif %}
+  <h1>{{ page.title }}</h1>
+  {% include "website/includes/post_meta.html" with post=page %}
+  <div class="prose">
+    {% for block in page.body %}{% include_block block %}{% endfor %}
+  </div>
+</article>
+<div class="column">
+  {% if series_previous or series_next %}
+  <nav class="neighbors neighbors-series" aria-labelledby="series-nav">
+    <h2 id="series-nav">More in {{ page.series }}</h2>
+    {% if series_previous %}<a href="{{ series_previous.url }}"><span>Previous in series</span>{{ series_previous.title }}</a>{% endif %}
+    {% if series_next %}<a class="next" href="{{ series_next.url }}"><span>Next in series</span>{{ series_next.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% if older or newer %}
+  <nav class="neighbors" aria-labelledby="all-nav">
+    <h2 id="all-nav">All posts</h2>
+    {% if older %}<a href="{{ older.url }}"><span>Previous post</span>{{ older.title }}</a>{% endif %}
+    {% if newer %}<a class="next" href="{{ newer.url }}"><span>Next post</span>{{ newer.title }}</a>{% endif %}
+  </nav>
+  {% endif %}
+  <p><a class="more" href="{{ blog.url }}">Back to the blog</a></p>
+</div>
+{% endblock %}

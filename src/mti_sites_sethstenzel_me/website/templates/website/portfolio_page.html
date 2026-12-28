@@ -1,0 +1,27 @@
+{% extends "website/base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ page.title }}</h1>
+  {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+</div>
+<div class="projects">
+  {% for project in projects %}
+  <article class="project">
+    {% if project.image %}
+    {% if project.main_url %}<a class="project-shot" href="{{ project.main_url }}" tabindex="-1" aria-hidden="true">{% image project.image fill-960x720 format-webp alt="" loading="lazy" %}</a>
+    {% else %}<div class="project-shot">{% image project.image fill-960x720 format-webp loading="lazy" %}</div>{% endif %}
+    {% endif %}
+    <h2>{% if project.main_url %}<a href="{{ project.main_url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h2>
+    <div class="project-text">{{ project.description|richtext }}</div>
+    <p class="project-links">
+      {% if project.website_url %}<a href="{{ project.website_url }}" aria-label="{{ project.name }} website">Website</a>{% endif %}
+      {% if project.github_url %}<a href="{{ project.github_url }}" aria-label="{{ project.name }} on GitHub">GitHub</a>{% endif %}
+      {% if project.youtube_url %}<a href="{{ project.youtube_url }}" aria-label="{{ project.name }} on YouTube">YouTube</a>{% endif %}
+      {% if project.download_url %}<a href="{{ project.download_url }}" aria-label="Download {{ project.name }}">Download</a>{% endif %}
+    </p>
+  </article>
+  {% empty %}<p>No projects here yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

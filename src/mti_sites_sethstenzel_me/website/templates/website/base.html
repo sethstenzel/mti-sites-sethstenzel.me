@@ -1,0 +1,41 @@
+{% load static wagtailcore_tags wagtailuserbar website_tags %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% firstof page.seo_title page.title %}{% if page.url != "/" %} | Seth Stenzel{% endif %}{% endblock %}</title>
+  {% block meta %}{% if page %}
+  {% if page.search_description %}<meta name="description" content="{{ page.search_description }}">{% endif %}
+  <link rel="canonical" href="{{ page.full_url }}">
+  <meta property="og:title" content="{% firstof page.seo_title page.title %}">
+  <meta property="og:url" content="{{ page.full_url }}">
+  <meta property="og:type" content="website">
+  {% endif %}{% endblock %}
+  <link rel="icon" href="{% static 'website/img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="Seth Stenzel's blog" href="{% url 'blog_feed' %}">
+  <link rel="preload" href="{% static 'website/fonts/ubuntu-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'website/css/site.css' %}">
+</head>
+<body>
+  {% wagtailuserbar %}
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="sheet">
+    <header class="masthead">
+      <div>
+        <a class="masthead-name" href="/">Seth Stenzel</a>
+        <p class="masthead-tagline">A little software, a little hardware, and a good bit of me :)</p>
+      </div>
+      <nav class="menu" aria-label="Main">
+        {% main_menu as menu %}
+        {% for item in menu %}<a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+        <a class="menu-icon" href="https://github.com/sethstenzel"><img src="{% static 'website/img/gh.png' %}" alt="GitHub" width="30" height="30"></a>
+        <a class="menu-icon" href="https://www.youtube.com/@sethstenzel"><img src="{% static 'website/img/yt.svg' %}" alt="YouTube" width="30" height="30"></a>
+      </nav>
+    </header>
+    <main id="content">{% block content %}{% endblock %}</main>
+    <footer class="footer">
+      <p>In search of the fantastic, hidden in the everyday.</p>
+    </footer>
+  </div>
+</body>
+</html>

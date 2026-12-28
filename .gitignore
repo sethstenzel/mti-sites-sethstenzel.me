@@ -1,72 +1,36 @@
-# Custom
-# deploy.sh
-DEPLOYMENT.MD
-WEBHOOK_SETUP.md
-nginx-site.conf
-sethstenzel-site.service
-webhook-listener.service
-webhook-nginx.conf
-GMAIL_API_SETUP.md
-setup/
+# Runtime data: database, uploads, collected static, backups, Gmail credentials
+var/
 
-# Gmail API credentials (NEVER commit these!)
+# Environment and secrets
+.env
+.env.*
+!.env.example
 credentials.json
 token.json
+*.pem
+*.key
+*.crt
+
+# Local-only server notes
+setup/
 
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual environments
+build/
+dist/
 .venv/
-venv/
-ENV/
-env/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS
-.DS_Store
-Thumbs.db
+.ruff_cache/
 
 # Logs
 logs/
 *.log
 
-# Environment variables
-.env
-.env.local
-
-# uv
-uv.lock
-
-# NiceGUI
-.nicegui/
-
-# Deployment
-*.pem
-*.key
-*.crt
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
