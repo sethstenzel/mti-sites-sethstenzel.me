@@ -28,6 +28,7 @@ dependencies = [
 dev = [
     "google-auth-oauthlib>=1.2.3", # Only for `manage.py gmail_authorize`
     "ruff>=0.8",
+    "tblib>=3.2.2",
 ]
 
 [project.urls]

@@ -12,19 +12,19 @@ from django.test import TestCase, override_settings
 from ..mailer import build_email
 from ..models import BlogIndexPage, BlogPostPage, ContactMessage, HomePage, PortfolioPage, Series
 
-MEDIA = tempfile.mkdtemp()
 
-
-def tearDownModule():
-    shutil.rmtree(MEDIA, ignore_errors=True)
-
-
-@override_settings(MEDIA_ROOT=MEDIA)
 class SiteTestCase(TestCase):
     @classmethod
+    def setUpClass(cls):
+        # A folder per class: parallel test processes must not delete each other's images.
+        media = tempfile.mkdtemp()
+        cls.addClassCleanup(shutil.rmtree, media, ignore_errors=True)
+        cls.enterClassContext(override_settings(MEDIA_ROOT=media))
+        super().setUpClass()
+
+    @classmethod
     def setUpTestData(cls):
-        with override_settings(MEDIA_ROOT=MEDIA):
-            call_command("import_content", stdout=mock.Mock())
+        call_command("import_content", stdout=mock.Mock())
         cls.blog = BlogIndexPage.objects.get()
 
     def setUp(self):
