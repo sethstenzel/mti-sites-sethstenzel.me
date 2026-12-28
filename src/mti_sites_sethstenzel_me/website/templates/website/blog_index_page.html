@@ -1,0 +1,44 @@
+{% extends "website/base.html" %}
+{% load wagtailimages_tags %}
+{% block content %}
+<div class="column">
+  <div class="page-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
+  </div>
+
+  {% if tags or all_series %}
+  <nav class="filters" aria-label="Filter posts">
+    {% if all_series %}<p>Series:
+      {% for item in all_series %}<a class="badge" href="?series={{ item.slug }}"{% if item.slug == active_series %} aria-current="true"{% endif %}>{{ item.name }}</a>{% endfor %}</p>{% endif %}
+    {% if tags %}<p>Tags:
+      {% for tag in tags %}<a class="chip" href="?tag={{ tag.slug }}"{% if tag.slug == active_tag %} aria-current="true"{% endif %}>{{ tag.name }}</a>{% endfor %}</p>{% endif %}
+    {% if active_tag or active_series %}<a class="more" href="{{ page.url }}">Show all posts</a>{% endif %}
+  </nav>
+  {% endif %}
+
+  {% for post in posts %}
+  <article class="post-card">
+    {% if post.image %}<a class="post-thumb" href="{{ post.url }}" tabindex="-1" aria-hidden="true">{% image post.image fill-480x312 format-webp alt="" loading="lazy" %}</a>{% endif %}
+    <div>
+      <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+      {% include "website/includes/post_meta.html" %}
+      <p>{{ post.excerpt }}</p>
+    </div>
+  </article>
+  {% empty %}
+  <div class="empty">
+    {% if active_tag or active_series %}<h2>Nothing matches that filter</h2><p><a href="{{ page.url }}">Show all posts</a></p>
+    {% else %}<h2>No posts yet</h2><p>The first one is being written. Check back soon.</p>{% endif %}
+  </div>
+  {% endfor %}
+
+  {% if posts.has_other_pages %}
+  <nav class="pager" aria-label="Pages">
+    {% if posts.has_previous %}<a href="{% querystring page=posts.previous_page_number %}">Newer posts</a>{% endif %}
+    <span>Page {{ posts.number }} of {{ posts.paginator.num_pages }}</span>
+    {% if posts.has_next %}<a href="{% querystring page=posts.next_page_number %}">Older posts</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

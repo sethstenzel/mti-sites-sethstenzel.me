@@ -1,0 +1,25 @@
+{% extends "website/base.html" %}
+{% block content %}
+<div class="column column-narrow">
+  <div class="page-head">
+    <h1>Get in touch</h1>
+    {% if page.intro and not sent %}<p>{{ page.intro }}</p>{% endif %}
+  </div>
+  {% if sent %}
+  <p class="notice" role="status">{{ page.thank_you }}</p>
+  {% else %}
+  <form method="post" class="form">
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<p class="notice notice-error" role="alert">{{ error }}</p>{% endfor %}
+    {% for field in form.visible_fields %}
+    <div class="field{% if field.name == 'website' %} field-extra{% endif %}"{% if field.name == 'website' %} aria-hidden="true"{% endif %}>
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.errors %}<p class="field-error" id="{{ field.auto_id }}_error">{{ field.errors.0 }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    <button type="submit">Send message</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "SethStenzel.me",
+    "image": "sethstenzelme-portfolio.png",
+    "description": "<p>A full-stack personal website and blog built with Python, Django and Wagtail.</p><p>Deployed on a VPS behind nginx, with tests in GitHub Actions and automated releases.</p>",
+    "website_url": "https://www.sethstenzel.me/",
+    "github_url": "https://github.com/sethstenzel/mti-sites-sethstenzel.me",
+    "youtube_url": "",
+    "download_url": ""
+  },
+  {
+    "name": "Sparklets.im",
+    "image": "sparkletsim-portfolio.png",
+    "description": "<p>A social media platform concept for sharing Sparklets between friends.</p><p>Built with a Vue frontend and FastAPI backend, with MongoDB integration secured through a private Tailscale network.</p>",
+    "website_url": "https://www.sparklets.im",
+    "github_url": "https://github.com/sethstenzel/mti-sites-sparklets.im",
+    "youtube_url": "",
+    "download_url": ""
+  },
+  {
+    "name": "KitBash KVM Controller",
+    "image": "kitbashkvm-portfolio.png",
+    "description": "<p>An open-source hardware and software solution for remote machine administration with KVM functionality.</p><p>Features a Vue single-page application that provides video capture and keyboard/mouse control for managing local servers remotely.</p>",
+    "website_url": "https://kitbashkvm.com/controller/",
+    "github_url": "https://github.com/sethstenzel/kitbash-kvm",
+    "youtube_url": "",
+    "download_url": ""
+  },
+  {
+    "name": "Ghost Coder",
+    "image": "ghostcoder-portfolio.png",
+    "description": "<p>A developer productivity tool that automates repetitive coding tasks for tutorial creation.</p><p>Built as a Python multiprocess application using MQTT protocol for inter-process communication and real-time task coordination.</p>",
+    "website_url": "",
+    "github_url": "https://github.com/sethstenzel/ghost-coder",
+    "youtube_url": "",
+    "download_url": ""
+  },
+  {
+    "name": "TinyRedirect",
+    "image": "tinyredirect-portfolio.png",
+    "description": "<p>A local web service that creates short, memorable aliases for frequently accessed IP addresses and web URLs.</p><p>Simplifies network navigation for developers and system administrators working with multiple local services.</p>",
+    "website_url": "",
+    "github_url": "https://github.com/sethstenzel/tiny-redirect",
+    "youtube_url": "https://youtu.be/aozdcDPskHs",
+    "download_url": ""
+  },
+  {
+    "name": "SpecialChars",
+    "image": "specialchars-portfolio.png",
+    "description": "<p>A productivity utility that provides quick access to special characters on US keyboard layouts through a hotkey-activated interface.</p><p>Offers automatic insertion and clipboard copying of commonly needed special characters for multilingual content and technical documentation.</p>",
+    "website_url": "",
+    "github_url": "https://github.com/sethstenzel/special-chars",
+    "youtube_url": "https://youtu.be/aa8u8R8715s",
+    "download_url": ""
+  }
+]
