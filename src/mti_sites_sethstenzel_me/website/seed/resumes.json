@@ -1,6 +1,6 @@
 {
   "title": "Résumés",
-  "intro": "Four views of the same career. Pick the one closest to your role.",
+  "intro": "Four views of the same career. Pick the one closest to the role you're hiring for.",
   "location": "Ava, Missouri",
   "email": "seth.c.stenzel@gmail.com",
   "resumes": [
@@ -59,7 +59,7 @@
               "name": "sethstenzel.me",
               "tech": "Django, GitHub Actions, Nginx",
               "url": "https://github.com/sethstenzel/mti-sites-sethstenzel.me",
-              "description": "This site. Deploys from a GitHub webhook, backs up the database first, checks its own health and returns to the previous release on failure."
+              "description": "My portfolio site. Each deploy backs up the database first, checks the site's health and returns to the previous release if anything fails."
             }
           ]
         },
@@ -72,9 +72,9 @@
               "role": "Independent Developer",
               "dates": "Feb 2025 – Present",
               "points": [
-                "Build, deploy and maintain web applications on Linux servers for local businesses.",
-                "Write deployment scripts, Nginx and systemd configuration, and database backups for the applications I ship.",
-                "Use AI coding agents, including Claude and Codex, as part of the development workflow."
+                "Built, deployed and maintained web applications on Linux servers for local businesses.",
+                "Wrote the deployment scripts, Nginx and systemd configuration, and database backups for those applications.",
+                "Used AI coding agents, including Claude and Codex, as part of the development workflow."
               ]
             },
             {
@@ -91,18 +91,18 @@
               "role": "Embedded Developer",
               "dates": "Oct 2022 – Nov 2023",
               "points": [
-                "Deployed services that update firmware remotely on devices in the field over MQTT.",
+                "Deployed services that remotely updated firmware on devices in the field over MQTT.",
                 "Set up MQTT and database servers for a cellular survey device.",
-                "Automated flashing and bootstrapping of new hardware."
+                "Automated the flashing and bootstrapping of new hardware."
               ]
             },
             {
               "company": "NXLog",
               "role": "Integrations Engineer",
-              "dates": "Oct 2021 – Sept 2022",
+              "dates": "Oct 2021 – Sep 2022",
               "points": [
-                "Built integrations that bring event logs from third-party APIs into SIEM data lakes.",
-                "Improved data transformation for cleaner analytics."
+                "Built integrations that brought event logs from third-party APIs into SIEM data lakes.",
+                "Improved data transformation processes to streamline analytics."
               ]
             },
             {
@@ -110,7 +110,7 @@
               "role": "Integrations Engineer",
               "dates": "Mar 2021 – Oct 2021",
               "points": [
-                "Created and maintained microservices that ingest and process data from third-party APIs."
+                "Created and maintained microservices that ingested and processed data from third-party APIs."
               ]
             },
             {
@@ -127,7 +127,7 @@
               "role": "Technical Team Lead and Level II Support Technician",
               "dates": "May 2013 – Apr 2020",
               "points": [
-                "Supported servers, network hardware, PCs and mobile devices at Levels 1 and 2.",
+                "Provided Level 1 and 2 support for servers, network hardware, PCs and mobile devices.",
                 "Built knowledge base systems and tooling for faster incident handling."
               ]
             }
@@ -138,7 +138,7 @@
     {
       "slug": "python-full-stack-developer",
       "title": "Python Full Stack Developer",
-      "summary": "Full stack developer who builds complete products in Python and JavaScript, from database design to deployment. My background is in API integrations, ETL and modernizing legacy code, and I now work directly with businesses to replace manual processes with software they use every day.",
+      "summary": "Full-stack developer who builds complete products in Python and JavaScript, from database design to deployment. My background is in API integrations, ETL and modernizing legacy code, and I now work directly with businesses to replace manual processes with software they use every day.",
       "body": [
         {
           "type": "skills",
@@ -161,7 +161,7 @@
               "items": "Pytest, Git, GitHub Actions, Docker, Linux, Nginx, AWS, Azure"
             },
             {
-              "label": "Also",
+              "label": "Other",
               "items": "Rust (Tauri), ETL pipelines, agentic development with Claude, Codex and Cursor"
             }
           ]
@@ -175,10 +175,10 @@
               "role": "Independent Developer",
               "dates": "Feb 2025 – Present",
               "points": [
-                "Build web applications for local businesses, working directly with the people who use them.",
+                "Built web applications for local businesses, working directly with the people who use them.",
                 "Built an order-tracking app for a lumber mill with FastAPI, SQLAlchemy and TypeScript, including role-based access, a change history and an Android version.",
                 "Built warehouse management and order-notification tools for an industrial surplus business with FastAPI and PostgreSQL.",
-                "Use AI coding agents, including Claude and Codex, as part of the development workflow."
+                "Used AI coding agents, including Claude and Codex, as part of the development workflow."
               ]
             },
             {
@@ -203,10 +203,10 @@
             {
               "company": "NXLog",
               "role": "Integrations Engineer",
-              "dates": "Oct 2021 – Sept 2022",
+              "dates": "Oct 2021 – Sep 2022",
               "points": [
-                "Built integrations that bring event logs from third-party APIs into SIEM data lakes.",
-                "Improved data transformation for cleaner analytics."
+                "Built integrations that brought event logs from third-party APIs into SIEM data lakes.",
+                "Improved data transformation processes to streamline analytics."
               ]
             },
             {
@@ -219,10 +219,10 @@
             },
             {
               "company": "NXLog and DecisionOne",
-              "role": "Technical support, team lead and support manager",
+              "role": "Technical Support, Team Lead and Support Manager",
               "dates": "May 2013 – Mar 2021",
               "points": [
-                "Eight years of customer-facing technical support, including team lead and management roles."
+                "Provided eight years of customer-facing technical support, including team lead and management roles."
               ]
             }
           ]
@@ -259,7 +259,7 @@
               "name": "sethstenzel.me",
               "tech": "Django, Wagtail",
               "url": "https://github.com/sethstenzel/mti-sites-sethstenzel.me",
-              "description": "This site, with tests in GitHub Actions and automated releases."
+              "description": "My portfolio site, with automated tests and releases in GitHub Actions."
             }
           ]
         }
@@ -268,7 +268,7 @@
     {
       "slug": "iot-developer",
       "title": "IoT Developer",
-      "summary": "Embedded and IoT developer who works across the whole device: firmware, connectivity, provisioning tools and the servers behind them. Built cellular survey devices at KORE Wireless, and writes bare-metal Rust and MicroPython for ESP32 and RP2040 boards.",
+      "summary": "Embedded and IoT developer who works across the whole device: firmware, connectivity, provisioning tools and the servers behind them. I built cellular survey devices at KORE Wireless, and I write MicroPython and bare-metal Rust for ESP32 and RP2040 boards.",
       "body": [
         {
           "type": "skills",
@@ -305,7 +305,7 @@
               "role": "Embedded Developer",
               "dates": "Oct 2022 – Nov 2023",
               "points": [
-                "Developed MicroPython firmware and software for a custom ESP32-based device that surveys cellular coverage, including NB-IoT and Cat-M1.",
+                "Developed MicroPython firmware and software for a custom ESP32-based device that surveyed cellular coverage, including NB-IoT and Cat-M1.",
                 "Worked closely with the electrical engineer designing the board.",
                 "Built GUI tools to flash, bootstrap, test and register new hardware.",
                 "Deployed services for updating firmware on devices in the field over MQTT.",
@@ -323,9 +323,9 @@
               "role": "Independent Developer",
               "dates": "Feb 2025 – Present",
               "points": [
-                "Build applications for local businesses, working directly with clients.",
-                "Design and build embedded projects, from firmware to 3D-printable enclosures.",
-                "Use AI coding agents, including Claude and Codex, as part of the development workflow."
+                "Built applications for local businesses, working directly with clients.",
+                "Designed and built embedded projects, from firmware to 3D-printable enclosures.",
+                "Used AI coding agents, including Claude and Codex, as part of the development workflow."
               ]
             },
             {
@@ -340,9 +340,9 @@
             {
               "company": "NXLog",
               "role": "Integrations Engineer",
-              "dates": "Oct 2021 – Sept 2022",
+              "dates": "Oct 2021 – Sep 2022",
               "points": [
-                "Built integrations that bring event logs from third-party APIs into SIEM data lakes."
+                "Built integrations that brought event logs from third-party APIs into SIEM data lakes."
               ]
             },
             {
@@ -350,15 +350,15 @@
               "role": "Integrations Engineer",
               "dates": "Mar 2021 – Oct 2021",
               "points": [
-                "Created and maintained microservices that ingest and process data from third-party APIs."
+                "Created and maintained microservices that ingested and processed data from third-party APIs."
               ]
             },
             {
               "company": "NXLog and DecisionOne",
-              "role": "Technical support, team lead and support manager",
+              "role": "Technical Support, Team Lead and Support Manager",
               "dates": "May 2013 – Mar 2021",
               "points": [
-                "Eight years supporting hardware, networks and software, including team lead and management roles."
+                "Supported hardware, networks and software for eight years, including team lead and management roles."
               ]
             }
           ]
@@ -392,7 +392,7 @@
     {
       "slug": "technical-support-specialist",
       "title": "Technical Support Specialist",
-      "summary": "Technical support professional with eight years of Level 1 and 2 support, team lead and support management experience, followed by software and integration engineering. I own tickets through to resolution, document clearly, and can read the logs and the code when the answer isn't in the knowledge base.",
+      "summary": "Technical support professional with eight years of Level 1 and 2 support, team lead and support management experience, followed by software and integration engineering. I own tickets through to resolution, document clearly, and can read logs and code when the answer isn't in the knowledge base.",
       "body": [
         {
           "type": "skills",
@@ -462,7 +462,7 @@
               "role": "Independent Developer",
               "dates": "Feb 2025 – Present",
               "points": [
-                "Build applications for local businesses, and support the people who use them."
+                "Built applications for local businesses and supported the people who use them."
               ]
             },
             {
@@ -480,15 +480,15 @@
               "dates": "Oct 2022 – Nov 2023",
               "points": [
                 "Built tools for flashing and bootstrapping new devices.",
-                "Deployed services for updating devices in the field remotely."
+                "Deployed services for remotely updating devices in the field."
               ]
             },
             {
               "company": "NXLog",
               "role": "Integrations Engineer",
-              "dates": "Oct 2021 – Sept 2022",
+              "dates": "Oct 2021 – Sep 2022",
               "points": [
-                "Built integrations that bring third-party event logs into SIEM data lakes.",
+                "Built integrations that brought third-party event logs into SIEM data lakes.",
                 "Created instructional videos for SIEM deployments."
               ]
             },
@@ -497,7 +497,7 @@
               "role": "Integrations Engineer",
               "dates": "Mar 2021 – Oct 2021",
               "points": [
-                "Maintained microservices that process data from third-party APIs."
+                "Created and maintained microservices that processed data from third-party APIs."
               ]
             }
           ]
