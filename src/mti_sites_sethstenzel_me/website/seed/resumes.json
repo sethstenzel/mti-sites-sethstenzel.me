@@ -374,22 +374,16 @@
               "description": "Written course in bare-metal Rust covering display, touch, motion, sound, power, deep sleep and over-the-air updates, with an update server in Rust."
             },
             {
-              "name": "Handheld game emulator",
-              "tech": "Rust, ESP32-S3",
-              "url": "",
-              "description": "Game Boy, Game Boy Color and NES emulators written from scratch, running on an ESP32-S3 with tilt controls and a built-in web server for uploads."
-            },
-            {
-              "name": "Band saw controller",
-              "tech": "MicroPython, RP2040",
-              "url": "",
-              "description": "Relay controller with manual and programmable timed movement, a seven-segment display and settings kept in flash."
-            },
-            {
               "name": "KitBash KVM",
               "tech": "Vue, USB, HDMI",
               "url": "https://github.com/sethstenzel/kitbash-kvm",
               "description": "Open-source hardware and software for controlling a server or Raspberry Pi from a laptop."
+            },
+            {
+              "name": "Handheld game emulator",
+              "tech": "Rust, ESP32-S3",
+              "url": "",
+              "description": "Game Boy, Game Boy Color and NES emulators written from scratch, running on an ESP32-S3 with tilt controls and a built-in web server for uploads."
             }
           ]
         }
