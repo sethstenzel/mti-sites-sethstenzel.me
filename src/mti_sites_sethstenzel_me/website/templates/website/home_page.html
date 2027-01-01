@@ -5,14 +5,39 @@
   <div class="opening-text">
     <h1 class="visually-hidden">Seth Stenzel</h1>
     <p class="lead">{{ page.intro }}</p>
-    {% if page.story %}<p>{{ page.story }}</p>{% endif %}
+    <p class="opening-actions">
+      {% if portfolio %}<a class="button" href="{{ portfolio.url }}">See my work</a>{% endif %}
+      {% if contact %}<a class="button button-quiet" href="{{ contact.url }}">Get in touch</a>{% endif %}
+    </p>
   </div>
-  {% if page.stats %}
+  {% if resumes %}
+  <nav class="board" aria-label="Résumés">
+    {% for resume in resumes %}<a class="board-square board-link" href="{{ resume.url }}"><strong>{{ resume.title }}</strong><span>Résumé</span></a>{% endfor %}
+  </nav>
+  {% elif page.stats %}
   <dl class="board">
-    {% for stat in page.stats %}<div class="board-square"><dt>{{ stat.value.label }}</dt><dd>{{ stat.value.value }}</dd></div>{% endfor %}
+    {% for stat in page.stats %}<div class="board-square board-stat"><dt>{{ stat.value.label }}</dt><dd>{{ stat.value.value }}</dd></div>{% endfor %}
   </dl>
   {% endif %}
 </section>
+
+{% if projects %}
+<section class="band">
+  <h2>Projects</h2>
+  <ul class="project-strip">
+    {% for project in projects %}
+    <li>
+      <a href="{{ project.main_url|default:portfolio.url }}">
+        {% if project.image %}{% image project.image fill-640x480 format-webp alt="" loading="lazy" %}{% endif %}
+        <span>{{ project.name }}</span>
+      </a>
+      {% if project.tech %}<p>{{ project.tech }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="more" href="{{ portfolio.url }}">See the full portfolio</a>
+</section>
+{% endif %}
 
 {% if posts %}
 <section class="band">
@@ -30,18 +55,10 @@
 </section>
 {% endif %}
 
-{% if projects %}
+{% if page.story %}
 <section class="band">
-  <h2>Projects</h2>
-  <ul class="project-strip">
-    {% for project in projects %}
-    <li><a href="{{ project.main_url|default:portfolio.url }}">
-      {% if project.image %}{% image project.image fill-640x480 format-webp alt="" loading="lazy" %}{% endif %}
-      <span>{{ project.name }}</span>
-    </a></li>
-    {% endfor %}
-  </ul>
-  <a class="more" href="{{ portfolio.url }}">See the full portfolio</a>
+  <h2>How it started</h2>
+  <p class="story">{{ page.story }}</p>
 </section>
 {% endif %}
 {% endblock %}

@@ -1,0 +1,538 @@
+{
+  "title": "Résumés",
+  "intro": "Four views of the same career. Pick the one closest to your role.",
+  "location": "Ava, Missouri",
+  "email": "seth.c.stenzel@gmail.com",
+  "resumes": [
+    {
+      "slug": "devops-engineer",
+      "title": "DevOps Engineer",
+      "summary": "Python developer who automates builds, releases and recovery. I run a release pipeline with signed builds and automatic rollback for my own product, and a highly available Kubernetes home lab built from code. Years of support work taught me to design for the person who gets the alert.",
+      "body": [
+        {
+          "type": "skills",
+          "heading": "Skills",
+          "groups": [
+            {
+              "label": "Infrastructure as code",
+              "items": "Terraform, Ansible, cloud-init"
+            },
+            {
+              "label": "Containers",
+              "items": "Docker, Docker Compose, Kubernetes (K3s)"
+            },
+            {
+              "label": "CI/CD",
+              "items": "GitHub Actions, self-hosted runners, release signing, health checks, rollback"
+            },
+            {
+              "label": "Platforms",
+              "items": "Linux (Ubuntu, Debian), systemd, Nginx, Proxmox, AWS, Azure, Linode"
+            },
+            {
+              "label": "Networking",
+              "items": "TCP/IP, DNS, TLS, VPN, Tailscale, firewalls, MQTT"
+            },
+            {
+              "label": "Code and data",
+              "items": "Python, Bash, PowerShell, Rust, SQL, PostgreSQL, MySQL, SQLite, Snowflake, MongoDB"
+            }
+          ]
+        },
+        {
+          "type": "projects",
+          "heading": "Projects",
+          "projects": [
+            {
+              "name": "Humble Viewer",
+              "tech": "GitHub Actions, Linux, Nginx, PostgreSQL",
+              "url": "https://humbleviewer.com/",
+              "description": "Release and hosting pipeline for a remote desktop product. Self-hosted Linux and Windows runners build each release. Signed builds deploy to a test server, then production, with health checks, smoke tests and automatic rollback. A separate machine watches the service and sends alerts to my phone."
+            },
+            {
+              "name": "Home lab as code",
+              "tech": "Terraform, Ansible, Proxmox, K3s",
+              "url": "",
+              "description": "Three-node Proxmox cluster running a highly available K3s control plane. Nightly backups with retention and weekly verification. Rebuilt a failed node and its virtual machines, and restored the cluster to full quorum."
+            },
+            {
+              "name": "sethstenzel.me",
+              "tech": "Django, GitHub Actions, Nginx",
+              "url": "https://github.com/sethstenzel/mti-sites-sethstenzel.me",
+              "description": "This site. Deploys from a GitHub webhook, backs up the database first, checks its own health and returns to the previous release on failure."
+            }
+          ]
+        },
+        {
+          "type": "experience",
+          "heading": "Experience",
+          "jobs": [
+            {
+              "company": "Self-employed",
+              "role": "Independent Developer",
+              "dates": "Feb 2025 – Present",
+              "points": [
+                "Build, deploy and maintain web applications on Linux servers for local businesses.",
+                "Write deployment scripts, Nginx and systemd configuration, and database backups for the applications I ship.",
+                "Use AI coding agents, including Claude and Codex, as part of the development workflow."
+              ]
+            },
+            {
+              "company": "SimioCloud",
+              "role": "Python Developer",
+              "dates": "Jan 2024 – Feb 2025",
+              "points": [
+                "Made legacy ETL applications more reliable by adding logging, automated tests and modular structure.",
+                "Refactored and optimized ETL code for better performance."
+              ]
+            },
+            {
+              "company": "KORE Wireless",
+              "role": "Embedded Developer",
+              "dates": "Oct 2022 – Nov 2023",
+              "points": [
+                "Deployed services that update firmware remotely on devices in the field over MQTT.",
+                "Set up MQTT and database servers for a cellular survey device.",
+                "Automated flashing and bootstrapping of new hardware."
+              ]
+            },
+            {
+              "company": "NXLog",
+              "role": "Integrations Engineer",
+              "dates": "Oct 2021 – Sept 2022",
+              "points": [
+                "Built integrations that bring event logs from third-party APIs into SIEM data lakes.",
+                "Improved data transformation for cleaner analytics."
+              ]
+            },
+            {
+              "company": "ChannelMix",
+              "role": "Integrations Engineer",
+              "dates": "Mar 2021 – Oct 2021",
+              "points": [
+                "Created and maintained microservices that ingest and process data from third-party APIs."
+              ]
+            },
+            {
+              "company": "NXLog",
+              "role": "Senior Support Technician, then Technical Support Manager",
+              "dates": "Apr 2020 – Mar 2021",
+              "points": [
+                "Advised customers on deployment strategy and supported their deployments.",
+                "Led issue resolution across cross-functional technical teams."
+              ]
+            },
+            {
+              "company": "DecisionOne",
+              "role": "Technical Team Lead and Level II Support Technician",
+              "dates": "May 2013 – Apr 2020",
+              "points": [
+                "Supported servers, network hardware, PCs and mobile devices at Levels 1 and 2.",
+                "Built knowledge base systems and tooling for faster incident handling."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "python-full-stack-developer",
+      "title": "Python Full Stack Developer",
+      "summary": "Full stack developer who builds complete products in Python and JavaScript, from database design to deployment. My background is in API integrations, ETL and modernizing legacy code, and I now work directly with businesses to replace manual processes with software they use every day.",
+      "body": [
+        {
+          "type": "skills",
+          "heading": "Skills",
+          "groups": [
+            {
+              "label": "Backend",
+              "items": "Python, FastAPI, Django, Flask, SQLAlchemy, Pandas, REST APIs"
+            },
+            {
+              "label": "Frontend",
+              "items": "JavaScript, TypeScript, Vue 3, React, htmx, Tailwind CSS, HTML, CSS"
+            },
+            {
+              "label": "Databases",
+              "items": "PostgreSQL, MySQL, SQLite, Snowflake, MongoDB"
+            },
+            {
+              "label": "Testing and delivery",
+              "items": "Pytest, Git, GitHub Actions, Docker, Linux, Nginx, AWS, Azure"
+            },
+            {
+              "label": "Also",
+              "items": "Rust (Tauri), ETL pipelines, agentic development with Claude, Codex and Cursor"
+            }
+          ]
+        },
+        {
+          "type": "experience",
+          "heading": "Experience",
+          "jobs": [
+            {
+              "company": "Self-employed",
+              "role": "Independent Developer",
+              "dates": "Feb 2025 – Present",
+              "points": [
+                "Build web applications for local businesses, working directly with the people who use them.",
+                "Built an order-tracking app for a lumber mill with FastAPI, SQLAlchemy and TypeScript, including role-based access, a change history and an Android version.",
+                "Built warehouse management and order-notification tools for an industrial surplus business with FastAPI and PostgreSQL.",
+                "Use AI coding agents, including Claude and Codex, as part of the development workflow."
+              ]
+            },
+            {
+              "company": "SimioCloud",
+              "role": "Python Developer",
+              "dates": "Jan 2024 – Feb 2025",
+              "points": [
+                "Refactored and optimized legacy ETL applications for better performance.",
+                "Turned command-line utilities into user-friendly GUI tools.",
+                "Improved reliability by adding logging, tests and modular structure."
+              ]
+            },
+            {
+              "company": "KORE Wireless",
+              "role": "Embedded Developer",
+              "dates": "Oct 2022 – Nov 2023",
+              "points": [
+                "Built GUI tools for flashing, testing and registering devices, backed by a SQL database.",
+                "Deployed services for updating firmware remotely over MQTT."
+              ]
+            },
+            {
+              "company": "NXLog",
+              "role": "Integrations Engineer",
+              "dates": "Oct 2021 – Sept 2022",
+              "points": [
+                "Built integrations that bring event logs from third-party APIs into SIEM data lakes.",
+                "Improved data transformation for cleaner analytics."
+              ]
+            },
+            {
+              "company": "ChannelMix",
+              "role": "Integrations Engineer",
+              "dates": "Mar 2021 – Oct 2021",
+              "points": [
+                "Created and maintained microservices for ingesting and processing data from third-party APIs."
+              ]
+            },
+            {
+              "company": "NXLog and DecisionOne",
+              "role": "Technical support, team lead and support manager",
+              "dates": "May 2013 – Mar 2021",
+              "points": [
+                "Nearly eight years of customer-facing technical support, including team lead and management roles."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "projects",
+          "heading": "Projects",
+          "projects": [
+            {
+              "name": "Sparklets.im",
+              "tech": "Vue 3, FastAPI, MongoDB",
+              "url": "https://www.sparklets.im/",
+              "description": "Web app for creating photo message cards and sharing them by link or QR code."
+            },
+            {
+              "name": "Ping Board",
+              "tech": "FastAPI, Vue, SQLite",
+              "url": "https://github.com/sethstenzel/ping-board",
+              "description": "Dashboard showing live latency and uptime history for any number of hosts, packaged for Windows and Linux."
+            },
+            {
+              "name": "ezmemory",
+              "tech": "Django, htmx, Alpine.js",
+              "url": "https://github.com/sethstenzel/ezmemory-cloud",
+              "description": "Note-taking and spaced-repetition study app with web push notifications."
+            },
+            {
+              "name": "manim-stage",
+              "tech": "Python, Qt",
+              "url": "https://github.com/sethstenzel/manim-stage",
+              "description": "Desktop editor for Manim animations, with a seekable timeline, narration cues and its own documentation site."
+            },
+            {
+              "name": "sethstenzel.me",
+              "tech": "Django, Wagtail",
+              "url": "https://github.com/sethstenzel/mti-sites-sethstenzel.me",
+              "description": "This site, with tests in GitHub Actions and automated releases."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "iot-developer",
+      "title": "IoT Developer",
+      "summary": "Embedded and IoT developer who works across the whole device: firmware, connectivity, provisioning tools and the servers behind them. Built cellular survey devices at KORE Wireless, and writes bare-metal Rust and MicroPython for ESP32 and RP2040 boards.",
+      "body": [
+        {
+          "type": "skills",
+          "heading": "Skills",
+          "groups": [
+            {
+              "label": "Firmware",
+              "items": "MicroPython, embedded Rust (no_std, Embassy), Arduino C++"
+            },
+            {
+              "label": "Hardware",
+              "items": "ESP32, ESP32-S3, ESP8266, RP2040; SPI, I2C and I2S displays, sensors and audio"
+            },
+            {
+              "label": "Connectivity",
+              "items": "MQTT, LTE-M (Cat-M1), NB-IoT, Wi-Fi, Bluetooth LE, TCP/IP"
+            },
+            {
+              "label": "Device operations",
+              "items": "Over-the-air updates, flashing and provisioning tools, device registration"
+            },
+            {
+              "label": "Backend",
+              "items": "Python, FastAPI, Rust, SQL, Linux, Docker, AWS, Azure"
+            }
+          ]
+        },
+        {
+          "type": "experience",
+          "heading": "Embedded experience",
+          "jobs": [
+            {
+              "company": "KORE Wireless",
+              "role": "Embedded Developer",
+              "dates": "Oct 2022 – Nov 2023",
+              "points": [
+                "Developed MicroPython firmware and software for a custom ESP32-based device that surveys cellular coverage, including NB-IoT and Cat-M1.",
+                "Worked closely with the electrical engineer designing the board.",
+                "Built GUI tools to flash, bootstrap, test and register new hardware.",
+                "Deployed services for updating firmware on devices in the field over MQTT.",
+                "Set up the MQTT and database servers, and added Bluetooth control from an Android app."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "experience",
+          "heading": "Other experience",
+          "jobs": [
+            {
+              "company": "Self-employed",
+              "role": "Independent Developer",
+              "dates": "Feb 2025 – Present",
+              "points": [
+                "Build applications for local businesses, working directly with clients.",
+                "Design and build embedded projects, from firmware to 3D-printable enclosures.",
+                "Use AI coding agents, including Claude and Codex, as part of the development workflow."
+              ]
+            },
+            {
+              "company": "SimioCloud",
+              "role": "Python Developer",
+              "dates": "Jan 2024 – Feb 2025",
+              "points": [
+                "Refactored legacy ETL applications, adding logging, tests and modular structure.",
+                "Turned command-line utilities into user-friendly GUI tools."
+              ]
+            },
+            {
+              "company": "NXLog",
+              "role": "Integrations Engineer",
+              "dates": "Oct 2021 – Sept 2022",
+              "points": [
+                "Built integrations that bring event logs from third-party APIs into SIEM data lakes."
+              ]
+            },
+            {
+              "company": "ChannelMix",
+              "role": "Integrations Engineer",
+              "dates": "Mar 2021 – Oct 2021",
+              "points": [
+                "Created and maintained microservices that ingest and process data from third-party APIs."
+              ]
+            },
+            {
+              "company": "NXLog and DecisionOne",
+              "role": "Technical support, team lead and support manager",
+              "dates": "May 2013 – Mar 2021",
+              "points": [
+                "Nearly eight years supporting hardware, networks and software, including team lead and management roles."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "projects",
+          "heading": "Projects",
+          "projects": [
+            {
+              "name": "ESP32-S3 Rust course",
+              "tech": "Rust, Embassy, Wi-Fi, Bluetooth LE",
+              "url": "",
+              "description": "Written course in bare-metal Rust covering display, touch, motion, sound, power, deep sleep and over-the-air updates, with an update server in Rust."
+            },
+            {
+              "name": "Handheld game emulator",
+              "tech": "Rust, ESP32-S3",
+              "url": "",
+              "description": "Game Boy, Game Boy Color and NES emulators written from scratch, running on an ESP32-S3 with tilt controls and a built-in web server for uploads."
+            },
+            {
+              "name": "Band saw controller",
+              "tech": "MicroPython, RP2040",
+              "url": "",
+              "description": "Relay controller with manual and programmable timed movement, a seven-segment display and settings kept in flash."
+            },
+            {
+              "name": "KitBash KVM",
+              "tech": "Vue, USB, HDMI",
+              "url": "https://github.com/sethstenzel/kitbash-kvm",
+              "description": "Open-source hardware and software for controlling a server or Raspberry Pi from a laptop."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "technical-support-specialist",
+      "title": "Technical Support Specialist",
+      "summary": "Technical support professional with nearly eight years of Level 1 and 2 support, team lead and support management experience, followed by software and integration engineering. I own tickets through to resolution, document clearly, and can read the logs and the code when the answer isn't in the knowledge base.",
+      "body": [
+        {
+          "type": "skills",
+          "heading": "Skills",
+          "groups": [
+            {
+              "label": "Support",
+              "items": "Level 1 and 2 troubleshooting, ticket management, escalation, knowledge bases, training"
+            },
+            {
+              "label": "Systems",
+              "items": "Windows, Active Directory, Office 365, Linux, servers, PCs, mobile devices"
+            },
+            {
+              "label": "Networking",
+              "items": "TCP/IP, DNS, DHCP, LAN/WAN troubleshooting, VPN, firewalls, Tailscale"
+            },
+            {
+              "label": "Logs and automation",
+              "items": "Event log collection, SIEM integrations, Python, PowerShell, Bash, SQL"
+            },
+            {
+              "label": "Cloud and VMs",
+              "items": "AWS, Azure, Docker, Proxmox"
+            }
+          ]
+        },
+        {
+          "type": "experience",
+          "heading": "Support experience",
+          "jobs": [
+            {
+              "company": "NXLog",
+              "role": "Technical Support Manager",
+              "dates": "Jan 2021 – Mar 2021",
+              "points": [
+                "Led issue resolution, coordinating cross-functional technical teams.",
+                "Oversaw ticket management to meet customer timelines and expectations."
+              ]
+            },
+            {
+              "company": "NXLog",
+              "role": "Senior Support Technician",
+              "dates": "Apr 2020 – Jan 2021",
+              "points": [
+                "Supported customers through deployments and advised on deployment strategy.",
+                "Created training material and documentation for internal and external use."
+              ]
+            },
+            {
+              "company": "DecisionOne",
+              "role": "Technical Team Lead and Level II Support Technician",
+              "dates": "May 2013 – Apr 2020",
+              "points": [
+                "Provided Level 1 and 2 support for servers, PCs, laptops, tablets, network hardware and mobile devices.",
+                "Created new knowledge base systems, processes and tooling for better incident handling."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "experience",
+          "heading": "Engineering experience",
+          "jobs": [
+            {
+              "company": "Self-employed",
+              "role": "Independent Developer",
+              "dates": "Feb 2025 – Present",
+              "points": [
+                "Build applications for local businesses, and support the people who use them."
+              ]
+            },
+            {
+              "company": "SimioCloud",
+              "role": "Python Developer",
+              "dates": "Jan 2024 – Feb 2025",
+              "points": [
+                "Improved the reliability of legacy ETL applications with logging, tests and modular structure.",
+                "Turned command-line utilities into user-friendly GUI tools."
+              ]
+            },
+            {
+              "company": "KORE Wireless",
+              "role": "Embedded Developer",
+              "dates": "Oct 2022 – Nov 2023",
+              "points": [
+                "Built tools for flashing and bootstrapping new devices.",
+                "Deployed services for updating devices in the field remotely."
+              ]
+            },
+            {
+              "company": "NXLog",
+              "role": "Integrations Engineer",
+              "dates": "Oct 2021 – Sept 2022",
+              "points": [
+                "Built integrations that bring third-party event logs into SIEM data lakes.",
+                "Created instructional videos for SIEM deployments."
+              ]
+            },
+            {
+              "company": "ChannelMix",
+              "role": "Integrations Engineer",
+              "dates": "Mar 2021 – Oct 2021",
+              "points": [
+                "Maintained microservices that process data from third-party APIs."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "projects",
+          "heading": "Projects",
+          "projects": [
+            {
+              "name": "Humble Viewer",
+              "tech": "Remote support",
+              "url": "https://humbleviewer.com/",
+              "description": "Secure remote desktop for Windows, macOS and Linux, with quick-support sessions, file transfer and unattended access."
+            },
+            {
+              "name": "Ping Board",
+              "tech": "Network monitoring",
+              "url": "https://github.com/sethstenzel/ping-board",
+              "description": "Dashboard showing live latency and uptime history for any number of hosts."
+            },
+            {
+              "name": "Home lab",
+              "tech": "Proxmox, Linux, Tailscale",
+              "url": "",
+              "description": "Three-node cluster of self-hosted services with nightly backups."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

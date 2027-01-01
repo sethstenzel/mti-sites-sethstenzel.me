@@ -4,32 +4,56 @@ import json
 from pathlib import Path
 
 import yaml
+from django.core.files import File
 from django.core.files.images import ImageFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils.text import slugify
+from wagtail.documents.models import Document
 from wagtail.images.models import Image
 from wagtail.models import Page, Site
 
-from ...models import BlogIndexPage, BlogPostPage, ContactPage, HomePage, PortfolioPage, Project, Series
+from ...models import (
+    BlogIndexPage,
+    BlogPostPage,
+    ContactPage,
+    HomePage,
+    PortfolioPage,
+    Project,
+    ResumeIndexPage,
+    ResumePage,
+    Series,
+)
 
 SEED_DIR = Path(__file__).resolve().parents[2] / "seed"
 
 
 class Command(BaseCommand):
-    help = "Create the site's pages, projects and posts. With --posts, only import a folder of posts."
+    help = "Create the site's pages, projects and posts. --posts and --resumes load only that part."
 
     def add_arguments(self, parser):
         parser.add_argument("--posts", type=Path, help="Import only the markdown posts in this folder")
+        parser.add_argument("--resumes", action="store_true", help="Add only the résumé section")
         parser.add_argument("--draft", action="store_true", help="Import posts unpublished")
 
     @transaction.atomic
-    def handle(self, posts=None, draft=False, **options):
+    def handle(self, posts=None, resumes=False, draft=False, **options):
         if posts:
             blog = BlogIndexPage.objects.first()
             if not blog:
                 raise CommandError("Run import_content without --posts first.")
             self.import_posts(blog, posts, draft)
+            return
+        if resumes:
+            portfolio = PortfolioPage.objects.first()
+            if not portfolio:
+                raise CommandError("Run import_content without --resumes first.")
+            if ResumeIndexPage.objects.exists():
+                self.stdout.write("Résumés are already loaded; nothing to do.")
+                return
+            for page in self.create_resumes(portfolio):
+                page.save_revision().publish()
+            self.stdout.write(self.style.SUCCESS("Résumés loaded."))
             return
         if HomePage.objects.exists():
             self.stdout.write("Content is already loaded; nothing to do.")
@@ -71,6 +95,7 @@ class Command(BaseCommand):
             image = self.get_image(project.pop("image"), f"{project['name']} screenshot")
             Project.objects.create(page=portfolio, sort_order=order, image=image, **project)
 
+        self.create_resumes(portfolio)
         blog = home.add_child(
             instance=BlogIndexPage(
                 title="Blog",
@@ -91,6 +116,22 @@ class Command(BaseCommand):
         for page in Page.objects.descendant_of(home, inclusive=True).specific():
             page.save_revision().publish()
         return blog
+
+    def create_resumes(self, portfolio):
+        """Add the résumé section after the portfolio in the menu."""
+        data = json.loads((SEED_DIR / "resumes.json").read_text(encoding="utf-8"))
+        resumes = data.pop("resumes")
+        section = portfolio.add_sibling(
+            pos="right", instance=ResumeIndexPage(slug="resumes", show_in_menus=True, **data)
+        )
+        pages = [section]
+        for resume in resumes:
+            body = [(block.pop("type"), block) for block in resume.pop("body")]
+            page = ResumePage(search_description=f"Seth Stenzel's résumé: {resume['title']}.", **resume)
+            page.body = body
+            page.pdf = self.get_pdf(page)
+            pages.append(section.add_child(instance=page))
+        return pages
 
     def import_posts(self, blog, folder, draft):
         for path in sorted(folder.glob("*.md")):
@@ -122,6 +163,13 @@ class Command(BaseCommand):
             if live:
                 revision.publish()
             self.stdout.write(f"{path.stem}: imported{'' if live else ' as a draft'}")
+
+    def get_pdf(self, resume):
+        path = SEED_DIR / "resumes" / f"seth-stenzel-{resume.slug}.pdf"
+        if not path.is_file():
+            return None
+        with path.open("rb") as file:
+            return Document.objects.create(title=f"{resume.title} résumé", file=File(file, name=path.name))
 
     def get_image(self, reference, title):
         path = SEED_DIR / "images" / Path(reference or "").name

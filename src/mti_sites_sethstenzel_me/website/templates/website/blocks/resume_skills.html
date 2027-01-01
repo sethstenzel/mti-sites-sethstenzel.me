@@ -1,0 +1,7 @@
+<section class="resume-section">
+  <h2>{{ self.heading }}</h2>
+  <dl class="resume-skills">
+    {% for group in self.groups %}<div><dt>{{ group.label }}</dt><dd>{{ group.items }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>

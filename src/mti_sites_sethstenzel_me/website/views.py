@@ -29,7 +29,7 @@ class BlogFeed(Feed):
     feed_type = Atom1Feed
     title = "Seth Stenzel's blog"
     link = "/blog/"
-    description = subtitle = "Software, hardware and geospatial engineering."
+    description = subtitle = "Software, hardware and infrastructure."
 
     def items(self):
         return BlogPostPage.objects.live().newest_first()[:20]

@@ -1,23 +1,6 @@
 {
-  "search_description": "Seth Stenzel builds software and hardware. Projects, build logs and notes on geospatial software engineering.",
-  "intro": "I am a technology enthusiast with projects and interests spanning many IT sectors. I am passionate about both hardware and software, and enjoy bringing creative solutions to life both in the physical and virtual world!",
-  "story": "Enthralled with technology since I was three watching my Father playing battle chess... Loving it since saving up all my summer lawn mowing money to purchase my first 486DX PC from Computer Renaissance.",
-  "stats": [
-    {
-      "value": "3+",
-      "label": "Years of Developer Experience"
-    },
-    {
-      "value": "10+",
-      "label": "Years of IT Support Experience"
-    },
-    {
-      "value": "25+",
-      "label": "Years of IT Experience"
-    },
-    {
-      "value": "∞",
-      "label": "Years Loving Technology"
-    }
-  ]
+  "search_description": "Seth Stenzel builds software and hardware: Python web apps, IoT devices and the infrastructure they run on.",
+  "intro": "I'm a developer who came up through technical support. I build Python web apps, IoT firmware and the infrastructure they run on, and I know what it's like to be on the other end of the support call.",
+  "story": "I was three, watching my father play Battle Chess, and I was hooked. Later I saved a whole summer of lawn mowing money to buy my first PC, a 486DX from Computer Renaissance.",
+  "stats": []
 }

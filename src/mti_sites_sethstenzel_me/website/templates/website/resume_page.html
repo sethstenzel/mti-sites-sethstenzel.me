@@ -1,0 +1,24 @@
+{% extends "website/base.html" %}
+{% load wagtailcore_tags %}
+{% block content %}
+<p class="resume-actions">
+  <a href="{{ section.url }}">All résumés</a>
+  {% if page.pdf %}<a class="button" href="{{ page.pdf.url }}">Download PDF</a>{% endif %}
+</p>
+<article class="resume column">
+  <header class="resume-head">
+    <p class="resume-name">Seth Stenzel</p>
+    <h1>{{ page.title }}</h1>
+    <p class="resume-contact">
+      {% if section.location %}<span>{{ section.location }}</span>{% endif %}
+      {% if section.phone %}<span>{{ section.phone }}</span>{% endif %}
+      {% if section.email %}<a href="mailto:{{ section.email }}">{{ section.email }}</a>{% endif %}
+      <a href="https://sethstenzel.me/">sethstenzel.me</a>
+      <a href="https://www.linkedin.com/in/seth-c-stenzel/">linkedin.com/in/seth-c-stenzel</a>
+      <a href="https://github.com/sethstenzel">github.com/sethstenzel</a>
+    </p>
+  </header>
+  <p class="resume-summary">{{ page.summary }}</p>
+  {% for block in page.body %}{% include_block block %}{% endfor %}
+</article>
+{% endblock %}

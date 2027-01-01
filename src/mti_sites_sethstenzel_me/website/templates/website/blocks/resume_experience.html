@@ -1,0 +1,13 @@
+<section class="resume-section">
+  <h2>{{ self.heading }}</h2>
+  {% for job in self.jobs %}
+  <article class="resume-job">
+    <h3>{{ job.role }}, <span>{{ job.company }}</span></h3>
+    <p class="resume-dates">{{ job.dates }}</p>
+    <ul>
+      {% for point in job.points %}<li>{{ point }}</li>
+      {% endfor %}
+    </ul>
+  </article>
+  {% endfor %}
+</section>

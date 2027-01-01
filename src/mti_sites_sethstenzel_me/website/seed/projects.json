@@ -6,7 +6,8 @@
     "website_url": "https://www.sethstenzel.me/",
     "github_url": "https://github.com/sethstenzel/mti-sites-sethstenzel.me",
     "youtube_url": "",
-    "download_url": ""
+    "download_url": "",
+    "tech": "Python, Django, Wagtail, Nginx"
   },
   {
     "name": "Sparklets.im",
@@ -15,7 +16,8 @@
     "website_url": "https://www.sparklets.im",
     "github_url": "https://github.com/sethstenzel/mti-sites-sparklets.im",
     "youtube_url": "",
-    "download_url": ""
+    "download_url": "",
+    "tech": "Vue, FastAPI, MongoDB"
   },
   {
     "name": "KitBash KVM Controller",
@@ -24,7 +26,8 @@
     "website_url": "https://kitbashkvm.com/controller/",
     "github_url": "https://github.com/sethstenzel/kitbash-kvm",
     "youtube_url": "",
-    "download_url": ""
+    "download_url": "",
+    "tech": "Vue, USB, HDMI"
   },
   {
     "name": "Ghost Coder",
@@ -33,7 +36,8 @@
     "website_url": "",
     "github_url": "https://github.com/sethstenzel/ghost-coder",
     "youtube_url": "",
-    "download_url": ""
+    "download_url": "",
+    "tech": "Python, MQTT"
   },
   {
     "name": "TinyRedirect",
@@ -42,7 +46,8 @@
     "website_url": "",
     "github_url": "https://github.com/sethstenzel/tiny-redirect",
     "youtube_url": "https://youtu.be/aozdcDPskHs",
-    "download_url": ""
+    "download_url": "",
+    "tech": "Python, Bottle"
   },
   {
     "name": "SpecialChars",
@@ -51,6 +56,7 @@
     "website_url": "",
     "github_url": "https://github.com/sethstenzel/special-chars",
     "youtube_url": "https://youtu.be/aa8u8R8715s",
-    "download_url": ""
+    "download_url": "",
+    "tech": "Python, wxPython"
   }
 ]

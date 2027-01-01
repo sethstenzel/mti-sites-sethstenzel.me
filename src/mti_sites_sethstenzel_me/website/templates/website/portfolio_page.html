@@ -14,6 +14,7 @@
     {% endif %}
     <h2>{% if project.main_url %}<a href="{{ project.main_url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h2>
     <div class="project-text">{{ project.description|richtext }}</div>
+    {% if project.tech_list %}<ul class="tech">{% for name in project.tech_list %}<li class="chip">{{ name }}</li>{% endfor %}</ul>{% endif %}
     <p class="project-links">
       {% if project.website_url %}<a href="{{ project.website_url }}" aria-label="{{ project.name }} website">Website</a>{% endif %}
       {% if project.github_url %}<a href="{{ project.github_url }}" aria-label="{{ project.name }} on GitHub">GitHub</a>{% endif %}

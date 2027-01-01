@@ -16,7 +16,7 @@ from wagtail.models import Orderable, Page
 from wagtail.search import index
 from wagtail.snippets.models import register_snippet
 
-from .blocks import PostBodyBlock, StatBlock
+from .blocks import PostBodyBlock, ResumeBodyBlock, StatBlock
 from .mailer import send_contact_email
 from .throttle import over_limit
 
@@ -25,12 +25,12 @@ logger = logging.getLogger(__name__)
 
 class HomePage(Page):
     intro = models.TextField(help_text="Opening paragraph, shown large.")
-    story = models.TextField(blank=True, help_text="Follow-up paragraph.")
+    story = models.TextField(blank=True, help_text="Shown near the bottom of the page.")
     stats = StreamField(
         [("stat", StatBlock())],
         blank=True,
         max_num=4,
-        help_text="Four tiles make the 2 by 2 board.",
+        help_text="Four tiles for the 2 by 2 board. Only shown when there are no published résumés.",
     )
 
     parent_page_types = ["wagtailcore.Page"]
@@ -49,6 +49,8 @@ class HomePage(Page):
             blog=BlogIndexPage.objects.live().child_of(self).first(),
             portfolio=portfolio,
             projects=portfolio.projects.select_related("image")[:3] if portfolio else [],
+            resumes=ResumePage.objects.live().order_by("path")[:4],
+            contact=ContactPage.objects.live().child_of(self).first(),
         )
         return context
 
@@ -77,6 +79,9 @@ class Project(Orderable):
         "wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
     description = RichTextField(features=["bold", "italic", "link", "ul", "ol", "code"])
+    tech = models.CharField(
+        "technologies", max_length=200, blank=True, help_text="Separated by commas, e.g. Python, Vue"
+    )
     website_url = models.URLField("website", blank=True)
     github_url = models.URLField("GitHub", blank=True)
     youtube_url = models.URLField("YouTube", blank=True)
@@ -86,6 +91,7 @@ class Project(Orderable):
         FieldPanel("name"),
         FieldPanel("image"),
         FieldPanel("description"),
+        FieldPanel("tech"),
         FieldRowPanel([FieldPanel("website_url"), FieldPanel("github_url")]),
         FieldRowPanel([FieldPanel("youtube_url"), FieldPanel("download_url")]),
     ]
@@ -96,6 +102,58 @@ class Project(Orderable):
     @property
     def main_url(self):
         return self.website_url or self.github_url
+
+    @property
+    def tech_list(self):
+        return [name.strip() for name in self.tech.split(",") if name.strip()]
+
+
+class ResumeIndexPage(Page):
+    intro = models.CharField(max_length=255, blank=True)
+    location = models.CharField(max_length=100, blank=True, help_text="Shown on every résumé.")
+    email = models.EmailField(blank=True, help_text="Shown publicly on every résumé.")
+    phone = models.CharField(max_length=30, blank=True, help_text="Shown publicly on every résumé.")
+
+    parent_page_types = ["website.HomePage"]
+    subpage_types = ["website.ResumePage"]
+    max_count = 1
+    content_panels = Page.content_panels + [
+        FieldPanel("intro"),
+        MultiFieldPanel(
+            [FieldPanel("location"), FieldPanel("email"), FieldPanel("phone")], "Contact details"
+        ),
+    ]
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        context["resumes"] = ResumePage.objects.live().child_of(self).order_by("path").select_related("pdf")
+        return context
+
+
+class ResumePage(Page):
+    """One résumé per role. The page title is the role."""
+
+    summary = models.TextField()
+    body = StreamField(ResumeBodyBlock())
+    pdf = models.ForeignKey(
+        "wagtaildocs.Document",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="PDF",
+        help_text="After editing, print the published page to PDF and replace this file.",
+    )
+
+    parent_page_types = ["website.ResumeIndexPage"]
+    subpage_types = []
+    search_fields = Page.search_fields + [index.SearchField("summary"), index.SearchField("body")]
+    content_panels = Page.content_panels + [FieldPanel("summary"), FieldPanel("body"), FieldPanel("pdf")]
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        context["section"] = self.get_parent().specific
+        return context
 
 
 @register_snippet
