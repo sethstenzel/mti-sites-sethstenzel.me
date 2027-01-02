@@ -8,6 +8,7 @@ from unittest import mock
 from django.apps import apps
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
@@ -164,6 +165,50 @@ class ResumeTests(SiteTestCase):
         section.phone = "555 0100"
         section.save()
         self.assertContains(self.client.get(url), "555 0100")
+
+    def assert_projects(self, resume):
+        names = [
+            project["name"]
+            for block in resume.body
+            if block.block_type == "projects"
+            for project in block.value["projects"]
+        ]
+        shared = ["HumbleViewer.com", "Sparklets.im", "KitBashKVM.com", "SethStenzel.me", "Ghost Typer"]
+        expected = {
+            "iot-developer": ["ESP32-S3 Rust course", "Handheld game emulator", *shared],
+            "technical-support-specialist": [*shared, "Ping Board"],
+        }
+        self.assertEqual(names, expected.get(resume.slug, shared))
+
+    def test_every_resume_has_the_right_projects(self):
+        for resume in ResumePage.objects.all():
+            with self.subTest(resume.title):
+                self.assert_projects(resume)
+
+    def test_migration_replaces_projects_and_pdfs(self):
+        resume = ResumePage.objects.get(slug="iot-developer")
+        seed_pdf = resume.pdf.file.read()
+        resume.pdf.file.close()
+        sections = [block.block_type for block in resume.body]
+        for block in resume.body:
+            if block.block_type == "projects":
+                block.value["projects"] = [{"name": "ezmemory", "tech": "", "url": "", "description": "Old"}]
+        resume.save_revision().publish()
+        resume.pdf.file.save("old.pdf", ContentFile(b"old"))
+
+        migration = importlib.import_module(
+            "mti_sites_sethstenzel_me.website.migrations.0004_resume_projects"
+        )
+        migration.forwards(apps, None)
+
+        resume = ResumePage.objects.get(slug="iot-developer")
+        self.assertEqual([block.block_type for block in resume.body], sections)
+        self.assert_projects(resume)
+        self.assert_projects(resume.get_latest_revision_as_object())
+        with resume.pdf.file.open() as file:
+            self.assertEqual(file.read(), seed_pdf)
+        self.assertEqual(resume.pdf.file_size, len(seed_pdf))
+        self.assertNotContains(self.client.get(resume.url), "ezmemory")
 
     def test_migration_removes_accents_from_stored_content(self):
         accented = "R\u00e9sum\u00e9s"

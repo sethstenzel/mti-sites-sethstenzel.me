@@ -121,12 +121,16 @@ class Command(BaseCommand):
         """Add the resume section after the portfolio in the menu."""
         data = json.loads((SEED_DIR / "resumes.json").read_text(encoding="utf-8"))
         resumes = data.pop("resumes")
+        projects = {project["name"]: project for project in data.pop("projects")}
         section = portfolio.add_sibling(
             pos="right", instance=ResumeIndexPage(slug="resumes", show_in_menus=True, **data)
         )
         pages = [section]
         for resume in resumes:
             body = [(block.pop("type"), block) for block in resume.pop("body")]
+            for kind, block in body:
+                if kind == "projects":
+                    block["projects"] = [projects[name] for name in block["projects"]]
             page = ResumePage(search_description=f"Seth Stenzel's resume: {resume['title']}.", **resume)
             page.body = body
             page.pdf = self.get_pdf(page)
