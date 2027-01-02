@@ -1,8 +1,58 @@
 {
-  "title": "Résumés",
+  "title": "Resumes",
   "intro": "Four views of the same career. Pick the one closest to the role you're hiring for.",
   "location": "Ava, Missouri",
   "email": "seth.c.stenzel@gmail.com",
+  "projects": [
+    {
+      "name": "HumbleViewer.com",
+      "tech": "Rust, GitHub Actions, Linux, PostgreSQL",
+      "url": "https://humbleviewer.com/",
+      "description": "Encrypted remote desktop for Windows, macOS and Linux, with file transfer and unattended access. Signed builds deploy to a test server, then production, with health checks and automatic rollback."
+    },
+    {
+      "name": "Sparklets.im",
+      "tech": "Vue 3, FastAPI, MongoDB",
+      "url": "https://www.sparklets.im/",
+      "description": "Web app for creating photo message cards and sharing them by link or QR code."
+    },
+    {
+      "name": "KitBashKVM.com",
+      "tech": "Vue, TypeScript, USB, HDMI",
+      "url": "https://kitbashkvm.com/",
+      "description": "Open-source hardware and software for controlling a server or Raspberry Pi from a laptop."
+    },
+    {
+      "name": "SethStenzel.me",
+      "tech": "Django, Wagtail, GitHub Actions, Nginx",
+      "url": "https://sethstenzel.me/",
+      "description": "My portfolio site. Each deploy backs up the database, checks the site's health and rolls back on failure."
+    },
+    {
+      "name": "Ghost Typer",
+      "tech": "Python",
+      "url": "https://github.com/sethstenzel/ghost-coder",
+      "description": "Windows app that types source code into any editor, keystroke by keystroke, for coding tutorials."
+    },
+    {
+      "name": "ESP32-S3 Rust course",
+      "tech": "Rust, Embassy, Wi-Fi, Bluetooth LE",
+      "url": "",
+      "description": "Written course in bare-metal Rust covering display, touch, motion, sound, power, deep sleep and over-the-air updates, with an update server in Rust."
+    },
+    {
+      "name": "Handheld game emulator",
+      "tech": "Rust, ESP32-S3",
+      "url": "",
+      "description": "Game Boy, Game Boy Color and NES emulators written from scratch, running on an ESP32-S3 with tilt controls and a built-in web server for uploads."
+    },
+    {
+      "name": "Ping Board",
+      "tech": "Network monitoring",
+      "url": "https://github.com/sethstenzel/ping-board",
+      "description": "Dashboard showing live latency and uptime history for any number of hosts."
+    }
+  ],
   "resumes": [
     {
       "slug": "devops-engineer",
@@ -43,24 +93,11 @@
           "type": "projects",
           "heading": "Projects",
           "projects": [
-            {
-              "name": "Humble Viewer",
-              "tech": "GitHub Actions, Linux, Nginx, PostgreSQL",
-              "url": "https://humbleviewer.com/",
-              "description": "Release and hosting pipeline for a remote desktop product. Self-hosted Linux and Windows runners build each release. Signed builds deploy to a test server, then production, with health checks, smoke tests and automatic rollback. A separate machine watches the service and sends alerts to my phone."
-            },
-            {
-              "name": "Home lab as code",
-              "tech": "Terraform, Ansible, Proxmox, K3s",
-              "url": "",
-              "description": "Three-node Proxmox cluster running a highly available K3s control plane. Nightly backups with retention and weekly verification. Rebuilt a failed node and its virtual machines, and restored the cluster to full quorum."
-            },
-            {
-              "name": "sethstenzel.me",
-              "tech": "Django, GitHub Actions, Nginx",
-              "url": "https://github.com/sethstenzel/mti-sites-sethstenzel.me",
-              "description": "My portfolio site. Each deploy backs up the database first, checks the site's health and returns to the previous release if anything fails."
-            }
+            "HumbleViewer.com",
+            "Sparklets.im",
+            "KitBashKVM.com",
+            "SethStenzel.me",
+            "Ghost Typer"
           ]
         },
         {
@@ -231,36 +268,11 @@
           "type": "projects",
           "heading": "Projects",
           "projects": [
-            {
-              "name": "Sparklets.im",
-              "tech": "Vue 3, FastAPI, MongoDB",
-              "url": "https://www.sparklets.im/",
-              "description": "Web app for creating photo message cards and sharing them by link or QR code."
-            },
-            {
-              "name": "Ping Board",
-              "tech": "FastAPI, Vue, SQLite",
-              "url": "https://github.com/sethstenzel/ping-board",
-              "description": "Dashboard showing live latency and uptime history for any number of hosts, packaged for Windows and Linux."
-            },
-            {
-              "name": "ezmemory",
-              "tech": "Django, htmx, Alpine.js",
-              "url": "https://github.com/sethstenzel/ezmemory-cloud",
-              "description": "Note-taking and spaced-repetition study app with web push notifications."
-            },
-            {
-              "name": "manim-stage",
-              "tech": "Python, Qt",
-              "url": "https://github.com/sethstenzel/manim-stage",
-              "description": "Desktop editor for Manim animations, with a seekable timeline, narration cues and its own documentation site."
-            },
-            {
-              "name": "sethstenzel.me",
-              "tech": "Django, Wagtail",
-              "url": "https://github.com/sethstenzel/mti-sites-sethstenzel.me",
-              "description": "My portfolio site, with automated tests and releases in GitHub Actions."
-            }
+            "HumbleViewer.com",
+            "Sparklets.im",
+            "KitBashKVM.com",
+            "SethStenzel.me",
+            "Ghost Typer"
           ]
         }
       ]
@@ -367,24 +379,13 @@
           "type": "projects",
           "heading": "Projects",
           "projects": [
-            {
-              "name": "ESP32-S3 Rust course",
-              "tech": "Rust, Embassy, Wi-Fi, Bluetooth LE",
-              "url": "",
-              "description": "Written course in bare-metal Rust covering display, touch, motion, sound, power, deep sleep and over-the-air updates, with an update server in Rust."
-            },
-            {
-              "name": "KitBash KVM",
-              "tech": "Vue, USB, HDMI",
-              "url": "https://github.com/sethstenzel/kitbash-kvm",
-              "description": "Open-source hardware and software for controlling a server or Raspberry Pi from a laptop."
-            },
-            {
-              "name": "Handheld game emulator",
-              "tech": "Rust, ESP32-S3",
-              "url": "",
-              "description": "Game Boy, Game Boy Color and NES emulators written from scratch, running on an ESP32-S3 with tilt controls and a built-in web server for uploads."
-            }
+            "ESP32-S3 Rust course",
+            "Handheld game emulator",
+            "HumbleViewer.com",
+            "Sparklets.im",
+            "KitBashKVM.com",
+            "SethStenzel.me",
+            "Ghost Typer"
           ]
         }
       ]
@@ -506,24 +507,12 @@
           "type": "projects",
           "heading": "Projects",
           "projects": [
-            {
-              "name": "Humble Viewer",
-              "tech": "Remote support",
-              "url": "https://humbleviewer.com/",
-              "description": "Secure remote desktop for Windows, macOS and Linux, with quick-support sessions, file transfer and unattended access."
-            },
-            {
-              "name": "Ping Board",
-              "tech": "Network monitoring",
-              "url": "https://github.com/sethstenzel/ping-board",
-              "description": "Dashboard showing live latency and uptime history for any number of hosts."
-            },
-            {
-              "name": "Home lab",
-              "tech": "Proxmox, Linux, Tailscale",
-              "url": "",
-              "description": "Three-node cluster of self-hosted services with nightly backups."
-            }
+            "HumbleViewer.com",
+            "Sparklets.im",
+            "KitBashKVM.com",
+            "SethStenzel.me",
+            "Ghost Typer",
+            "Ping Board"
           ]
         }
       ]

@@ -10,11 +10,11 @@
     <h2><a href="{{ resume.url }}">{{ resume.title }}</a></h2>
     <p>{{ resume.summary }}</p>
     <p class="project-links">
-      <a href="{{ resume.url }}" aria-label="Read the {{ resume.title }} résumé">Read</a>
-      {% if resume.pdf %}<a href="{{ resume.pdf.url }}" aria-label="Download the {{ resume.title }} résumé as a PDF">Download PDF</a>{% endif %}
+      <a href="{{ resume.url }}" aria-label="Read the {{ resume.title }} resume">Read</a>
+      {% if resume.pdf %}<a href="{{ resume.pdf.url }}" aria-label="Download the {{ resume.title }} resume as a PDF">Download PDF</a>{% endif %}
     </p>
   </li>
-  {% empty %}<li><p>No résumés here yet.</p></li>
+  {% empty %}<li><p>No resumes here yet.</p></li>
   {% endfor %}
 </ul>
 {% endblock %}

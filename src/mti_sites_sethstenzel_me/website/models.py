@@ -30,7 +30,7 @@ class HomePage(Page):
         [("stat", StatBlock())],
         blank=True,
         max_num=4,
-        help_text="Four tiles for the 2 by 2 board. Only shown when there are no published résumés.",
+        help_text="Four tiles for the 2 by 2 board. Only shown when there are no published resumes.",
     )
 
     parent_page_types = ["wagtailcore.Page"]
@@ -110,9 +110,9 @@ class Project(Orderable):
 
 class ResumeIndexPage(Page):
     intro = models.CharField(max_length=255, blank=True)
-    location = models.CharField(max_length=100, blank=True, help_text="Shown on every résumé.")
-    email = models.EmailField(blank=True, help_text="Shown publicly on every résumé.")
-    phone = models.CharField(max_length=30, blank=True, help_text="Shown publicly on every résumé.")
+    location = models.CharField(max_length=100, blank=True, help_text="Shown on every resume.")
+    email = models.EmailField(blank=True, help_text="Shown publicly on every resume.")
+    phone = models.CharField(max_length=30, blank=True, help_text="Shown publicly on every resume.")
 
     parent_page_types = ["website.HomePage"]
     subpage_types = ["website.ResumePage"]
@@ -131,7 +131,7 @@ class ResumeIndexPage(Page):
 
 
 class ResumePage(Page):
-    """One résumé per role. The page title is the role."""
+    """One resume per role. The page title is the role."""
 
     summary = models.TextField()
     body = StreamField(ResumeBodyBlock())

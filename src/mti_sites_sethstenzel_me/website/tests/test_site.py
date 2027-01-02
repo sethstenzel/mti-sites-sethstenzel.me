@@ -1,11 +1,14 @@
 import datetime
+import importlib
 import shutil
 import tempfile
 from pathlib import Path
 from unittest import mock
 
+from django.apps import apps
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 
@@ -90,7 +93,7 @@ class ImportTests(SiteTestCase):
         call_command("import_content", resumes=True, stdout=mock.Mock())
         self.assertEqual(self.client.get("/resumes/iot-developer/").status_code, 200)
         menu = [page.title for page in HomePage.objects.get().get_children().in_menu()]
-        self.assertEqual(menu, ["Portfolio", "Résumés", "Blog", "Contact"])
+        self.assertEqual(menu, ["Portfolio", "Resumes", "Blog", "Contact"])
 
     def test_draft_posts(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -162,6 +165,75 @@ class ResumeTests(SiteTestCase):
         section.phone = "555 0100"
         section.save()
         self.assertContains(self.client.get(url), "555 0100")
+
+    def assert_projects(self, resume):
+        names = [
+            project["name"]
+            for block in resume.body
+            if block.block_type == "projects"
+            for project in block.value["projects"]
+        ]
+        shared = ["HumbleViewer.com", "Sparklets.im", "KitBashKVM.com", "SethStenzel.me", "Ghost Typer"]
+        expected = {
+            "iot-developer": ["ESP32-S3 Rust course", "Handheld game emulator", *shared],
+            "technical-support-specialist": [*shared, "Ping Board"],
+        }
+        self.assertEqual(names, expected.get(resume.slug, shared))
+
+    def test_every_resume_has_the_right_projects(self):
+        for resume in ResumePage.objects.all():
+            with self.subTest(resume.title):
+                self.assert_projects(resume)
+
+    def test_migration_replaces_projects_and_pdfs(self):
+        resume = ResumePage.objects.get(slug="iot-developer")
+        seed_pdf = resume.pdf.file.read()
+        resume.pdf.file.close()
+        sections = [block.block_type for block in resume.body]
+        for block in resume.body:
+            if block.block_type == "projects":
+                block.value["projects"] = [{"name": "ezmemory", "tech": "", "url": "", "description": "Old"}]
+        resume.save_revision().publish()
+        resume.pdf.file.save("old.pdf", ContentFile(b"old"))
+
+        migration = importlib.import_module(
+            "mti_sites_sethstenzel_me.website.migrations.0004_resume_projects"
+        )
+        migration.forwards(apps, None)
+
+        resume = ResumePage.objects.get(slug="iot-developer")
+        self.assertEqual([block.block_type for block in resume.body], sections)
+        self.assert_projects(resume)
+        self.assert_projects(resume.get_latest_revision_as_object())
+        with resume.pdf.file.open() as file:
+            self.assertEqual(file.read(), seed_pdf)
+        self.assertEqual(resume.pdf.file_size, len(seed_pdf))
+        self.assertNotContains(self.client.get(resume.url), "ezmemory")
+
+    def test_migration_removes_accents_from_stored_content(self):
+        accented = "R\u00e9sum\u00e9s"
+        section = ResumeIndexPage.objects.get()
+        section.title = section.seo_title = accented
+        section.save_revision().publish()
+        resume = ResumePage.objects.first()
+        resume.search_description = f"Seth's {accented.lower()}"
+        resume.save_revision().publish()
+        resume.pdf.title = accented
+        resume.pdf.save()
+
+        migration = importlib.import_module(
+            "mti_sites_sethstenzel_me.website.migrations.0003_unaccented_resume"
+        )
+        migration.forwards(apps, None)
+
+        section.refresh_from_db()
+        self.assertEqual((section.title, section.draft_title, section.seo_title), ("Resumes",) * 3)
+        self.assertEqual(section.get_latest_revision_as_object().title, "Resumes")
+        resume.refresh_from_db()
+        self.assertEqual(resume.search_description, "Seth's resumes")
+        self.assertEqual(resume.pdf.title, "Resumes")
+        for path in ["/", "/resumes/", resume.url]:
+            self.assertNotContains(self.client.get(path), "\u00e9")
 
 
 class BlogTests(SiteTestCase):

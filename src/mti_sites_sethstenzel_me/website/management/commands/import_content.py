@@ -33,7 +33,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--posts", type=Path, help="Import only the markdown posts in this folder")
-        parser.add_argument("--resumes", action="store_true", help="Add only the résumé section")
+        parser.add_argument("--resumes", action="store_true", help="Add only the resume section")
         parser.add_argument("--draft", action="store_true", help="Import posts unpublished")
 
     @transaction.atomic
@@ -49,11 +49,11 @@ class Command(BaseCommand):
             if not portfolio:
                 raise CommandError("Run import_content without --resumes first.")
             if ResumeIndexPage.objects.exists():
-                self.stdout.write("Résumés are already loaded; nothing to do.")
+                self.stdout.write("Resumes are already loaded; nothing to do.")
                 return
             for page in self.create_resumes(portfolio):
                 page.save_revision().publish()
-            self.stdout.write(self.style.SUCCESS("Résumés loaded."))
+            self.stdout.write(self.style.SUCCESS("Resumes loaded."))
             return
         if HomePage.objects.exists():
             self.stdout.write("Content is already loaded; nothing to do.")
@@ -118,16 +118,20 @@ class Command(BaseCommand):
         return blog
 
     def create_resumes(self, portfolio):
-        """Add the résumé section after the portfolio in the menu."""
+        """Add the resume section after the portfolio in the menu."""
         data = json.loads((SEED_DIR / "resumes.json").read_text(encoding="utf-8"))
         resumes = data.pop("resumes")
+        projects = {project["name"]: project for project in data.pop("projects")}
         section = portfolio.add_sibling(
             pos="right", instance=ResumeIndexPage(slug="resumes", show_in_menus=True, **data)
         )
         pages = [section]
         for resume in resumes:
             body = [(block.pop("type"), block) for block in resume.pop("body")]
-            page = ResumePage(search_description=f"Seth Stenzel's résumé: {resume['title']}.", **resume)
+            for kind, block in body:
+                if kind == "projects":
+                    block["projects"] = [projects[name] for name in block["projects"]]
+            page = ResumePage(search_description=f"Seth Stenzel's resume: {resume['title']}.", **resume)
             page.body = body
             page.pdf = self.get_pdf(page)
             pages.append(section.add_child(instance=page))
@@ -169,7 +173,7 @@ class Command(BaseCommand):
         if not path.is_file():
             return None
         with path.open("rb") as file:
-            return Document.objects.create(title=f"{resume.title} résumé", file=File(file, name=path.name))
+            return Document.objects.create(title=f"{resume.title} resume", file=File(file, name=path.name))
 
     def get_image(self, reference, title):
         path = SEED_DIR / "images" / Path(reference or "").name
