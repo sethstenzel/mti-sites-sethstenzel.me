@@ -10,7 +10,7 @@ Needs [uv](https://docs.astral.sh/uv/).
 uv sync
 cp .env.example .env
 uv run python manage.py migrate
-uv run python manage.py import_content    # starting pages, projects and résumés
+uv run python manage.py import_content    # starting pages, projects and resumes
 uv run python manage.py createsuperuser
 uv run python manage.py runserver
 ```
@@ -30,9 +30,9 @@ Series and tags are optional. Posts in the same series link to each other in ord
 
 Projects are edited on the Portfolio page, and contact form messages are under Messages.
 
-## Edit a résumé
+## Edit a resume
 
-Pages > Home > Résumés. Contact details are on the Résumés page itself; each role is a page below it.
+Pages > Home > Resumes. Contact details are on the Resumes page itself; each role is a page below it.
 The PDF is a separate file: after publishing a change, print the page to PDF from a browser (the print
 layout hides the site's header and footer) and replace the file in the page's PDF field.
 

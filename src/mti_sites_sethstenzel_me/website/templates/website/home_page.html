@@ -11,8 +11,8 @@
     </p>
   </div>
   {% if resumes %}
-  <nav class="board" aria-label="Résumés">
-    {% for resume in resumes %}<a class="board-square board-link" href="{{ resume.url }}"><strong>{{ resume.title }}</strong><span>Résumé</span></a>{% endfor %}
+  <nav class="board" aria-label="Resumes">
+    {% for resume in resumes %}<a class="board-square board-link" href="{{ resume.url }}"><strong>{{ resume.title }}</strong><span>Resume</span></a>{% endfor %}
   </nav>
   {% elif page.stats %}
   <dl class="board">

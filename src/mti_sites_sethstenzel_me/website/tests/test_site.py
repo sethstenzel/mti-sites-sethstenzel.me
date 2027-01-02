@@ -1,9 +1,11 @@
 import datetime
+import importlib
 import shutil
 import tempfile
 from pathlib import Path
 from unittest import mock
 
+from django.apps import apps
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.management import call_command
@@ -90,7 +92,7 @@ class ImportTests(SiteTestCase):
         call_command("import_content", resumes=True, stdout=mock.Mock())
         self.assertEqual(self.client.get("/resumes/iot-developer/").status_code, 200)
         menu = [page.title for page in HomePage.objects.get().get_children().in_menu()]
-        self.assertEqual(menu, ["Portfolio", "Résumés", "Blog", "Contact"])
+        self.assertEqual(menu, ["Portfolio", "Resumes", "Blog", "Contact"])
 
     def test_draft_posts(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -162,6 +164,31 @@ class ResumeTests(SiteTestCase):
         section.phone = "555 0100"
         section.save()
         self.assertContains(self.client.get(url), "555 0100")
+
+    def test_migration_removes_accents_from_stored_content(self):
+        accented = "R\u00e9sum\u00e9s"
+        section = ResumeIndexPage.objects.get()
+        section.title = section.seo_title = accented
+        section.save_revision().publish()
+        resume = ResumePage.objects.first()
+        resume.search_description = f"Seth's {accented.lower()}"
+        resume.save_revision().publish()
+        resume.pdf.title = accented
+        resume.pdf.save()
+
+        migration = importlib.import_module(
+            "mti_sites_sethstenzel_me.website.migrations.0003_unaccented_resume"
+        )
+        migration.forwards(apps, None)
+
+        section.refresh_from_db()
+        self.assertEqual((section.title, section.draft_title, section.seo_title), ("Resumes",) * 3)
+        self.assertEqual(section.get_latest_revision_as_object().title, "Resumes")
+        resume.refresh_from_db()
+        self.assertEqual(resume.search_description, "Seth's resumes")
+        self.assertEqual(resume.pdf.title, "Resumes")
+        for path in ["/", "/resumes/", resume.url]:
+            self.assertNotContains(self.client.get(path), "\u00e9")
 
 
 class BlogTests(SiteTestCase):

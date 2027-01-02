@@ -134,7 +134,7 @@ time { font-size: .9rem; color: var(--muted); }
 
 .tech { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .75rem; padding: 0; list-style: none; }
 
-/* Résumés */
+/* Resumes */
 .resume-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem clamp(1.5rem, 4vw, 3rem); margin: 0; padding: 0; list-style: none; }
 .resume-list li { padding-top: 1.25rem; border-top: 3px solid var(--blue); }
 .resume-list h2 { margin: 0 0 .5rem; font-size: 1.5rem; }
@@ -246,7 +246,7 @@ time { font-size: .9rem; color: var(--muted); }
   .neighbors .next { grid-column: 1; text-align: left; }
 }
 
-/* Printing. Résumé PDFs are made from this. */
+/* Printing. Resume PDFs are made from this. */
 @page { size: letter; margin: .42in .6in; }
 @media print {
   body { font-size: 9.2pt; line-height: 1.34; background: #fff; }

@@ -33,14 +33,14 @@ class Migration(migrations.Migration):
                 (
                     "location",
                     models.CharField(
-                        blank=True, help_text="Shown on every résumé.", max_length=100
+                        blank=True, help_text="Shown on every resume.", max_length=100
                     ),
                 ),
                 (
                     "email",
                     models.EmailField(
                         blank=True,
-                        help_text="Shown publicly on every résumé.",
+                        help_text="Shown publicly on every resume.",
                         max_length=254,
                     ),
                 ),
@@ -48,7 +48,7 @@ class Migration(migrations.Migration):
                     "phone",
                     models.CharField(
                         blank=True,
-                        help_text="Shown publicly on every résumé.",
+                        help_text="Shown publicly on every resume.",
                         max_length=30,
                     ),
                 ),
@@ -87,7 +87,7 @@ class Migration(migrations.Migration):
                         {},
                     ),
                 },
-                help_text="Four tiles for the 2 by 2 board. Only shown when there are no published résumés.",
+                help_text="Four tiles for the 2 by 2 board. Only shown when there are no published resumes.",
             ),
         ),
         migrations.AlterField(
