@@ -29,7 +29,7 @@
       "description": "My portfolio site. Each deploy backs up the database, checks the site's health and rolls back on failure."
     },
     {
-      "name": "Ghost Typer",
+      "name": "Ghost Coder",
       "tech": "Python",
       "url": "https://github.com/sethstenzel/ghost-coder",
       "description": "Windows app that types source code into any editor, keystroke by keystroke, for coding tutorials."
@@ -97,7 +97,7 @@
             "Sparklets.im",
             "KitBashKVM.com",
             "SethStenzel.me",
-            "Ghost Typer"
+            "Ghost Coder"
           ]
         },
         {
@@ -272,7 +272,7 @@
             "Sparklets.im",
             "KitBashKVM.com",
             "SethStenzel.me",
-            "Ghost Typer"
+            "Ghost Coder"
           ]
         }
       ]
@@ -385,7 +385,7 @@
             "Sparklets.im",
             "KitBashKVM.com",
             "SethStenzel.me",
-            "Ghost Typer"
+            "Ghost Coder"
           ]
         }
       ]
@@ -511,7 +511,7 @@
             "Sparklets.im",
             "KitBashKVM.com",
             "SethStenzel.me",
-            "Ghost Typer",
+            "Ghost Coder",
             "Ping Board"
           ]
         }

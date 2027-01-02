@@ -173,7 +173,7 @@ class ResumeTests(SiteTestCase):
             if block.block_type == "projects"
             for project in block.value["projects"]
         ]
-        shared = ["HumbleViewer.com", "Sparklets.im", "KitBashKVM.com", "SethStenzel.me", "Ghost Typer"]
+        shared = ["HumbleViewer.com", "Sparklets.im", "KitBashKVM.com", "SethStenzel.me", "Ghost Coder"]
         expected = {
             "iot-developer": ["ESP32-S3 Rust course", "Handheld game emulator", *shared],
             "technical-support-specialist": [*shared, "Ping Board"],
